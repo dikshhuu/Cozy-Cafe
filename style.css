@@ -676,29 +676,31 @@ h1, h2, h3 {
     -webkit-text-stroke: 0.8px;
 }
 
-/* CUSTOMER REVIEWS SECTION */
+
+/* ========================================
+   CUSTOMER REVIEWS
+======================================== */
 
 .reviews-section {
     background-color: #f8f1e8;
+    padding: 75px 10%;
     text-align: center;
 }
 
 .review-container {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 35px;
+    max-width: 1150px;
+    margin: 40px auto 0;
 }
 
 .review-card {
     background-color: #ffffff;
     padding: 30px 25px;
-    border-radius: 15px;
-    max-width: 280px;
-    flex: 1 1 230px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(56, 37, 29, 0.08);
+    text-align: center;
     transition: transform 0.3s ease;
 }
 
@@ -708,24 +710,36 @@ h1, h2, h3 {
 
 .review-card .stars {
     color: #d69b32;
-    font-size: 23px;
-    letter-spacing: 3px;
+    font-size: 24px;
     margin-bottom: 15px;
 }
 
 .review-card p {
-    color: #765b49;
+    color: #765f50;
     font-size: 15px;
     line-height: 1.7;
 }
 
 .review-card h3 {
     color: #543b2c;
-    margin-top: 20px;
-    margin-bottom: 5px;
+    margin: 18px 0 5px;
 }
 
 .review-card span {
     color: #987c69;
     font-size: 12px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 900px) {
+    .review-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .review-container {
+        grid-template-columns: 1fr;
+    }
 }
